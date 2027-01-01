@@ -5,3 +5,4 @@ chromadb
 pandas
 python-dotenv
 bs4
+tokenizers<1
