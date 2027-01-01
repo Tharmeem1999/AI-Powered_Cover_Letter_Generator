@@ -5,12 +5,17 @@ from langchain_core.output_parsers import JsonOutputParser
 from langchain_core.exceptions import OutputParserException
 from dotenv import load_dotenv
 
-load_dotenv()       # loads API keys from .env file
+load_dotenv()  # loads API keys from .env file
+
 
 class Chain:
     def __init__(self):
         # sets up LLM with groq API. uses Llama 3.3
-        self.llm = ChatGroq(temperature=0, groq_api_key=os.getenv("GROQ_API_KEY"), model_name="llama-3.3-70b-versatile")
+        self.llm = ChatGroq(
+            temperature=0,
+            groq_api_key=os.getenv("GROQ_API_KEY"),
+            model_name="openai/gpt-oss-120b",
+        )
 
     def extract_jobs(self, cleaned_text):
         # template to extract structured job data from scraped career page
@@ -26,7 +31,9 @@ class Chain:
             """
         )
         chain_extract = prompt_extract | self.llm  # chains prompt + LLM together
-        res = chain_extract.invoke(input={"page_data": cleaned_text})  # runs LLM on cleaned text
+        res = chain_extract.invoke(
+            input={"page_data": cleaned_text}
+        )  # runs LLM on cleaned text
         try:
             json_parser = JsonOutputParser()  # parses LLM output into JSON
             res = json_parser.parse(res.content)
@@ -60,6 +67,10 @@ class Chain:
             """
         )
 
-        chain_coverletter = prompt_coverletter | self.llm  # chains cover letter prompt + LLM
-        res = chain_coverletter.invoke({"job_description": str(job), "link_list": links})  # generates cover letter
+        chain_coverletter = (
+            prompt_coverletter | self.llm
+        )  # chains cover letter prompt + LLM
+        res = chain_coverletter.invoke(
+            {"job_description": str(job), "link_list": links}
+        )  # generates cover letter
         return res.content  # returns only cover letter body
