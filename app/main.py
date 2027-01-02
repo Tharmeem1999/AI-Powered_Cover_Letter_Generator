@@ -46,10 +46,14 @@ def create_streamlit_app(llm, portfolio, clean_text):
             )  # shows user-friendly error if anything breaks
 
 
+@st.cache_resource
+def get_resources():
+    return Chain(), Portfolio()
+
+
 if __name__ == "__main__":
-    chain = Chain()  # initializing LLM chain with Groq + prompts
-    portfolio = Portfolio()  # loads portfolio csv and sets up Croma vector DB
     st.set_page_config(
         layout="wide", page_title="Cover Letter Generator", page_icon="✉️"
     )  # optimize UI layout + browser tab
+    chain, portfolio = get_resources()
     create_streamlit_app(chain, portfolio, clean_text)  # launches the streamlit UI
