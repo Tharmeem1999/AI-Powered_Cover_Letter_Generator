@@ -1,3 +1,8 @@
+import sys
+
+if sys.platform == "linux":
+    __import__("pysqlite3")
+    sys.modules["sqlite3"] = sys.modules.pop("pysqlite3")
 import streamlit as st
 from langchain_community.document_loaders import WebBaseLoader
 from chains import Chain
