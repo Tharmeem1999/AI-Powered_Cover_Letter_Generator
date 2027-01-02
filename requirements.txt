@@ -1,8 +1,10 @@
 streamlit
-langchain-groq
-langchain-community
-chromadb
 pandas
+chromadb
+langchain-community
+langchain-groq
+langchain-core
 python-dotenv
-bs4
+beautifulsoup4
 tokenizers<1
+pysqlite3-binary; sys_platform == "linux"
